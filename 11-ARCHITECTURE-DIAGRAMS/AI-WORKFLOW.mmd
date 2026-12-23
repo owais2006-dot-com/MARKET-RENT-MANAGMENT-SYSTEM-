@@ -1,0 +1,10 @@
+flowchart TD
+  Q["Owner Query (English / Roman Urdu / Urdu)"] --> MI["Multi-Intent & Typo Normalizer\n(aiNlu.service.ts)"]
+  MI --> RT{"Fast Semantic Router\n(aiRouter.service.ts)"}
+  RT -->|"LEVEL A: Greeting / HH"| INST["Instant Response (<100ms, 0 DB)"]
+  RT -->|"LEVEL B: Lookup / Plan / Schedule"| DB["Canonical MySQL Services\n+ Verification Gate"]
+  RT -->|"LEVEL C: General Knowledge"| OLL0["Local Ollama (0 DB Tools)"]
+  RT -->|"LEVEL D: Multi-Tool BI"| TOOLS["Zod-Validated Read-Only Tools\n(40 Registered Tools)"]
+  TOOLS --> OLL1["Ollama Synthesis (DATA_ONLY)"]
+  OLL1 --> QC["Financial & Scope Quality Guard"]
+  QC --> ANS["Response + Truthful Provider Badge"]

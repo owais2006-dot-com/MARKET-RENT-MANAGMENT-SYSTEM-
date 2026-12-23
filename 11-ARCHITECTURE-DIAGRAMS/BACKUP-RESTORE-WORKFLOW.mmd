@@ -1,0 +1,6 @@
+flowchart LR
+  TRIG["Manual or Cron Trigger\n(02:00 Daily / Weekly / Monthly)"] --> DUMP["Logical Snapshot + Manifest\n(53 Tables + Row Counts)"]
+  DUMP --> ENC["AES-256-GCM Encryption\n+ SHA-256 Checksum"]
+  ENC --> LOG["Record in backup_logs"]
+  LOG --> VER["Deep Verification\n(Decrypt + Checksum Check)"]
+  VER --> DRILL["Isolated Restore Drill\n(Temporary Schema Verification)"]

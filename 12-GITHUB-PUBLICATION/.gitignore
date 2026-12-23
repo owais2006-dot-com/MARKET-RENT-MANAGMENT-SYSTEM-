@@ -1,0 +1,8 @@
+.env
+*.sql
+*.dump
+*.bak
+*.enc
+*.key
+*.pem
+node_modules/

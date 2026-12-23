@@ -1,0 +1,7 @@
+flowchart LR
+  Owner["Hammad (Sole Owner / SUPER_ADMIN)"] -->|"HTTPS / Localhost:4000\nReact 19 + Vite + Tailwind"| FE["Frontend SPA\n(41 Pages, 53 Routes)"]
+  FE -->|"JWT + CSRF (x-requested-with)\nZod-Validated REST JSON"| API["Express 4 API Server\n(30 Modules, 199 Endpoints)"]
+  API -->|"mysql2 Pool\nBigInt Paisa Arithmetic"| DB[("MySQL 8.0.42\n53 Tables (mrms)")]
+  API -->|"Localhost Only\n127.0.0.1:11434"| OLL["Ollama 0.34.2\nqwen2.5:3b Q4_K_M"]
+  API -->|"AES-256-GCM\nSHA-256 Verified"| BKP[("Encrypted Backups\n& Private Docs")]
+  API -->|"PDFKit"| PDF["A4 & Thermal\nSigned Receipts"]

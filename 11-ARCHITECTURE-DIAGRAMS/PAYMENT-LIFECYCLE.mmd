@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor H as Hammad (Owner)
+  participant UI as Payment Modal
+  participant API as Payments Service
+  participant DB as MySQL (Transaction)
+  H->>UI: Enter Amount, Method & Date
+  UI->>API: POST /payments (Idempotency Key)
+  API->>DB: BEGIN TRANSACTION
+  API->>DB: Fetch UNPAID/PARTIAL rent_records (oldest first)
+  API->>DB: Insert POSTED payment + payment_allocations (BigInt paisa)
+  alt Overpayment > Total Due
+    API->>DB: Credit excess to advance_credits (never rent income)
+  end
+  API->>DB: Append hash-chained audit_logs entry
+  DB-->>API: COMMIT
+  API-->>UI: Receipt No + PDF Ready

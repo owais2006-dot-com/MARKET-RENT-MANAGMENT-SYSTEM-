@@ -1,0 +1,8 @@
+flowchart TD
+  L["POST /auth/login (Argon2id + Rate Limit)"] --> CHK{"Valid Credentials?"}
+  CHK -->|No| LOCK["Increment Failed Counter & Audit Log"]
+  CHK -->|Yes| MFA{"TOTP MFA Enabled?"}
+  MFA -->|No| JWT["Issue Session JWT + Refresh Cookie"]
+  MFA -->|Yes| TOTP["Verify 6-Digit RFC 6238 TOTP\nor One-Time Recovery Code"]
+  TOTP -->|Valid| JWT
+  JWT --> GUARD["Owner-Only SUPER_ADMIN + CSRF + Session Revocation Check"]

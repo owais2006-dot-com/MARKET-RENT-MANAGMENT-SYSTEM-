@@ -1,0 +1,15 @@
+erDiagram
+  SECTIONS ||--o{ UNITS : contains
+  UNIT_TYPES ||--o{ UNITS : classifies
+  TENANTS ||--o{ CONTRACTS : signs
+  UNITS ||--o{ CONTRACTS : leased_via
+  CONTRACTS ||--o{ RENT_RECORDS : bills
+  TENANTS ||--o{ PAYMENTS : makes
+  PAYMENTS ||--o{ PAYMENT_ALLOCATIONS : allocates
+  RENT_RECORDS ||--o{ PAYMENT_ALLOCATIONS : settled_by
+  TENANTS ||--o{ ADVANCE_CREDITS : holds
+  TENANTS ||--o{ SECURITY_DEPOSITS : deposits
+  TENANTS ||--o{ TENANT_FOLLOWUPS : tracked_in
+  USERS ||--o{ AI_CONVERSATIONS : owns
+  AI_CONVERSATIONS ||--o{ AI_MESSAGES : stores
+  USERS ||--o{ AI_MEMORIES : curates
